@@ -1,19 +1,38 @@
 <script setup lang="ts">
 const { $aiModel } = useNuxtApp();
+const TESTMODUS = true;
+const anfrage = ref("");
 const antwort = ref("");
+const laden = ref(false);
 
-async function testen() {
-  const result = await $aiModel.generateContent(
-    "Sag in einem Satz Hallo auf Deutsch.",
-  );
-  antwort.value = result.response.text();
+async function analysieren() {
+  laden.value = true;
+  try {
+    if (TESTMODUS) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 1000));
+      antwort.value = "Kategorie: Login-Problem, Priorität: hoch";
+      return;
+    }
+    const result = await $aiModel.generateContent(anfrage.value);
+    antwort.value = result.response.text();
+  } finally {
+    laden.value = false;
+  }
 }
 </script>
 
 <template>
   <v-app>
     <v-main class="pa-6">
-      <v-btn color="primary" @click="testen">Gemini testen</v-btn>
+      <v-textarea v-model="anfrage" label="Deine Support-Anfrage" />
+      <v-btn
+        color="primary"
+        :disabled="!anfrage.trim()"
+        :loading="laden"
+        @click="analysieren"
+      >
+        Analysieren
+      </v-btn>
       <p class="mt-4">{{ antwort }}</p>
     </v-main>
   </v-app>

@@ -10,6 +10,11 @@ export default defineNuxtConfig({
     },
   },
   modules: ["vuetify-nuxt-module"],
+  vuetify: {
+    vuetifyOptions: {
+      theme: { defaultTheme: "light" },
+    },
+  },
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
 });
