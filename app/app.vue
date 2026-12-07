@@ -33,7 +33,14 @@ async function analysieren() {
       >
         Analysieren
       </v-btn>
-      <ErgebnisKarte class="mt-6" />
+      <ErgebnisKarte
+        class="mt-6"
+        :ergebnis="{
+          kategorie: 'Test',
+          prioritaet: 'hoch',
+          antwortentwurf: 'Hallo!',
+        }"
+      />
       <p class="mt-4">{{ antwort }}</p>
     </v-main>
   </v-app>
