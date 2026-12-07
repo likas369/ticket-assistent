@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import ErgebnisKarte from "./components/ErgebnisKarte.vue";
-
 const { $aiModel } = useNuxtApp();
 const TESTMODUS = true;
 const anfrage = ref("");
