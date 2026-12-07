@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ErgebnisKarte from "./components/ErgebnisKarte.vue";
+
 const { $aiModel } = useNuxtApp();
 const TESTMODUS = true;
 const anfrage = ref("");
@@ -33,6 +35,7 @@ async function analysieren() {
       >
         Analysieren
       </v-btn>
+      <ErgebnisKarte class="mt-6" />
       <p class="mt-4">{{ antwort }}</p>
     </v-main>
   </v-app>
