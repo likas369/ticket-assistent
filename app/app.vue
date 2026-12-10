@@ -2,11 +2,12 @@
 import type { Ergebnis } from "~/types/ticket";
 
 const { $aiModel } = useNuxtApp();
-const TESTMODUS = true;
+const TESTMODUS = false;
 
 const anfrage = ref("");
 const ergebnis = ref<Ergebnis | null>(null);
 const laden = ref(false);
+const fehler = ref("");
 
 async function analysieren() {
   laden.value = true;
@@ -27,12 +28,22 @@ async function analysieren() {
     laden.value = false;
   }
 }
+function leeren() {
+  anfrage.value = "";
+  ergebnis.value = null;
+  fehler.value = "";
+}
 </script>
 
 <template>
   <v-app>
     <v-main class="pa-6">
-      <v-textarea v-model="anfrage" label="Deine Support-Anfrage" />
+      <v-textarea
+        v-model="anfrage"
+        label="Deine Support-Anfrage"
+        clearable
+        @click:clear="leeren"
+      />
       <v-btn
         color="primary"
         :disabled="!anfrage.trim()"
