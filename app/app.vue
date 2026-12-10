@@ -11,6 +11,8 @@ const fehler = ref("");
 
 async function analysieren() {
   laden.value = true;
+  fehler.value = "";
+  ergebnis.value = null;
   try {
     if (TESTMODUS) {
       await new Promise<void>((resolve) => setTimeout(resolve, 1000));
@@ -24,6 +26,15 @@ async function analysieren() {
     }
     const result = await $aiModel.generateContent(anfrage.value);
     ergebnis.value = JSON.parse(result.response.text()) as Ergebnis;
+  } catch (e) {
+    const text = e instanceof Error ? e.message : String(e);
+    if (text.includes("[429")) {
+      fehler.value =
+        "Die KI ist gerade ausgelastet oder das Tageslimit ist erreicht. Bitte versuche es in ein paar Minuten erneut.";
+    } else {
+      fehler.value =
+        "Die Analyse hat leider nicht geklappt. Bitte versuche es später erneut.";
+    }
   } finally {
     laden.value = false;
   }

@@ -1,0 +1,4 @@
+.v-application,
+.v-application [class*="text-"] {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
