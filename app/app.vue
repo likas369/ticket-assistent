@@ -21,7 +21,8 @@ async function analysieren() {
       };
       return;
     }
-    // Kommt in Schritt 2b: echte Anfrage an Gemini
+    const result = await $aiModel.generateContent(anfrage.value);
+    ergebnis.value = JSON.parse(result.response.text()) as Ergebnis;
   } finally {
     laden.value = false;
   }
