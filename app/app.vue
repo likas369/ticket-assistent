@@ -48,22 +48,41 @@ function leeren() {
 
 <template>
   <v-app>
-    <v-main class="pa-6">
-      <v-textarea
-        v-model="anfrage"
-        label="Deine Support-Anfrage"
-        clearable
-        @click:clear="leeren"
-      />
-      <v-btn
-        color="primary"
-        :disabled="!anfrage.trim()"
-        :loading="laden"
-        @click="analysieren"
-      >
-        Analysieren
-      </v-btn>
-      <ErgebnisKarte v-if="ergebnis" class="mt-6" :ergebnis="ergebnis" />
+    <v-main>
+      <v-container class="py-10" style="max-width: 720px">
+        <v-card class="pa-4" elevation="4" rounded="lg">
+          <v-card-title>Ticket-Assistent</v-card-title>
+          <v-card-subtitle>
+            Die KI ordnet deine Support-Anfrage ein und schreibt einen
+            Antwortentwurf.
+          </v-card-subtitle>
+          <v-card-text>
+            <v-textarea
+              v-model="anfrage"
+              label="Deine Support-Anfrage"
+              clearable
+              auto-grow
+              no-resize
+              rows="3"
+              @click:clear="leeren"
+            />
+            <v-btn
+              block
+              color="primary"
+              :disabled="!anfrage.trim()"
+              :loading="laden"
+              @click="analysieren"
+            >
+              Analysieren
+            </v-btn>
+          </v-card-text>
+        </v-card>
+
+        <v-alert v-if="fehler" type="error" variant="tonal" class="mt-6">
+          {{ fehler }}
+        </v-alert>
+        <ErgebnisKarte v-if="ergebnis" class="mt-6" :ergebnis="ergebnis" />
+      </v-container>
     </v-main>
   </v-app>
 </template>
