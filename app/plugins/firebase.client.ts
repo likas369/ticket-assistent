@@ -1,5 +1,8 @@
 import { initializeApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+} from "firebase/app-check";
 import {
   getAI,
   getGenerativeModel,
@@ -24,7 +27,7 @@ export default defineNuxtPlugin(() => {
   }
 
   initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider("platzhalter-bis-zum-deployment"),
+    provider: new ReCaptchaEnterpriseProvider(config.recaptchaSiteKey),
     isTokenAutoRefreshEnabled: true,
   });
 

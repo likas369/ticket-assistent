@@ -7,6 +7,7 @@ export default defineNuxtConfig({
       firebaseProjectId: "",
       firebaseAppId: "",
       geminiModel: "",
+      recaptchaSiteKey: "",
     },
   },
   modules: ["vuetify-nuxt-module"],
