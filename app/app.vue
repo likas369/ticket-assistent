@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import type { Ergebnis } from "~/types/ticket";
+
 const { $aiModel } = useNuxtApp();
 const TESTMODUS = true;
+
 const anfrage = ref("");
-const antwort = ref("");
+const ergebnis = ref<Ergebnis | null>(null);
 const laden = ref(false);
 
 async function analysieren() {
@@ -10,11 +13,15 @@ async function analysieren() {
   try {
     if (TESTMODUS) {
       await new Promise<void>((resolve) => setTimeout(resolve, 1000));
-      antwort.value = "Kategorie: Login-Problem, Priorität: hoch";
+      ergebnis.value = {
+        kategorie: "Login-Problem",
+        prioritaet: "hoch",
+        antwortentwurf:
+          "Hallo, danke für Ihre Nachricht. Wir prüfen Ihren Zugang und melden uns in Kürze.",
+      };
       return;
     }
-    const result = await $aiModel.generateContent(anfrage.value);
-    antwort.value = result.response.text();
+    // Kommt in Schritt 2b: echte Anfrage an Gemini
   } finally {
     laden.value = false;
   }
@@ -33,15 +40,7 @@ async function analysieren() {
       >
         Analysieren
       </v-btn>
-      <ErgebnisKarte
-        class="mt-6"
-        :ergebnis="{
-          kategorie: 'Test',
-          prioritaet: 'hoch',
-          antwortentwurf: 'Hallo!',
-        }"
-      />
-      <p class="mt-4">{{ antwort }}</p>
+      <ErgebnisKarte v-if="ergebnis" class="mt-6" :ergebnis="ergebnis" />
     </v-main>
   </v-app>
 </template>
