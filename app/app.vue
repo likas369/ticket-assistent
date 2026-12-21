@@ -3,6 +3,7 @@ import type { Ergebnis } from "~/types/ticket";
 
 const { $aiModel } = useNuxtApp();
 const TESTMODUS = false;
+//const TESTMODUS = true;
 
 const anfrage = ref("");
 const ergebnis = ref<Ergebnis | null>(null);
@@ -15,6 +16,7 @@ async function analysieren() {
   ergebnis.value = null;
   try {
     if (TESTMODUS) {
+      //throw new Error("[503 ] Test");
       await new Promise<void>((resolve) => setTimeout(resolve, 1000));
       ergebnis.value = {
         kategorie: "Login-Problem",
@@ -31,6 +33,9 @@ async function analysieren() {
     if (text.includes("[429")) {
       fehler.value =
         "Die KI ist gerade ausgelastet oder das Tageslimit ist erreicht. Bitte versuche es in ein paar Minuten erneut.";
+    } else if (text.includes("[503")) {
+      fehler.value =
+        "Google ist gerade überlastet. Bitte versuche es in ein paar Sekunden erneut.";
     } else {
       fehler.value =
         "Die Analyse hat leider nicht geklappt. Bitte versuche es später erneut.";
