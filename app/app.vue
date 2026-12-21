@@ -3,7 +3,7 @@ import type { Ergebnis } from "~/types/ticket";
 
 const { $aiModel } = useNuxtApp();
 const TESTMODUS = false;
-const FIRMA = "Pixelwiese";
+const FIRMA = "Helpdesk";
 
 const anfrage = ref("");
 const ergebnis = ref<Ergebnis | null>(null);
@@ -46,13 +46,13 @@ async function analysieren() {
     const text = e instanceof Error ? e.message : String(e);
     if (text.includes("[429")) {
       fehler.value =
-        "Die KI ist gerade ausgelastet oder das Tageslimit ist erreicht. Bitte versuche es in ein paar Minuten erneut.";
+        "Die KI ist gerade ausgelastet oder das Tageslimit ist erreicht. Bitte versuchen Sie es in ein paar Minuten erneut.";
     } else if (text.includes("[503")) {
       fehler.value =
-        "Google ist gerade überlastet. Bitte versuche es in ein paar Sekunden erneut.";
+        "Google ist gerade überlastet. Bitte versuchen Sie es in ein paar Sekunden erneut.";
     } else {
       fehler.value =
-        "Die Analyse hat leider nicht geklappt. Bitte versuche es später erneut.";
+        "Die Analyse hat leider nicht geklappt. Bitte versuchen Sie es später erneut.";
     }
   } finally {
     laden.value = false;
@@ -81,17 +81,25 @@ function istFehler503(error: unknown): boolean {
       </v-app-bar-title>
     </v-app-bar>
     <v-main>
-      <v-container class="py-10" style="max-width: 720px">
+      <v-container class="text-center pt-12" max-width="720px">
+        <h1 class="text-h4 font-weight-bold">Wie können wir Ihnen helfen?</h1>
+        <p class="text-body-1 text-medium-emphasis mt-2">
+          Schildern Sie uns Ihr Anliegen. Unser KI-Assistent ordnet Ihre Anfrage
+          ein und leitet sie an das passende Support-Team weiter.
+        </p>
+      </v-container>
+
+      <v-container class="pt-4 pb-10" style="max-width: 720px">
         <v-card class="pa-4" elevation="4" rounded="lg">
-          <v-card-title>Ticket-Assistent</v-card-title>
+          <v-card-title>Ihre Anfrage</v-card-title>
           <v-card-subtitle>
-            Die KI ordnet deine Support-Anfrage ein und schreibt einen
-            Antwortentwurf.
+            Je genauer Sie Ihr Problem beschreiben, desto schneller können wir
+            helfen.
           </v-card-subtitle>
           <v-card-text>
             <v-textarea
               v-model="anfrage"
-              label="Deine Support-Anfrage"
+              label="Ihre Nachricht"
               clearable
               auto-grow
               no-resize
@@ -105,7 +113,7 @@ function istFehler503(error: unknown): boolean {
               :loading="laden"
               @click="analysieren"
             >
-              Analysieren
+              Anfrage senden
             </v-btn>
           </v-card-text>
         </v-card>

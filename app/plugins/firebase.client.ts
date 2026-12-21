@@ -8,6 +8,7 @@ import {
   getGenerativeModel,
   GoogleAIBackend,
   Schema,
+  ThinkingLevel,
 } from "firebase/ai";
 
 export default defineNuxtPlugin(() => {
@@ -51,12 +52,18 @@ export default defineNuxtPlugin(() => {
   const model = getGenerativeModel(ai, {
     model: config.geminiModel,
     systemInstruction:
-      "Du bist ein Support-Assistent. Ordne die Anfrage einer Kategorie zu, " +
-      "bewerte die Priorität und schreibe einen kurzen, freundlichen Antwortentwurf " +
-      "auf Deutsch in der Sie-Form (höchstens 4 Sätze). Erfinde keine Fakten wie Fristen oder Preise.",
+      "Du bist ein Support-Assistent. Ordne die Anfrage einer Kategorie zu und bewerte die Priorität. " +
+      "Schreibe außerdem eine automatische Eingangsbestätigung an den Kunden, auf Deutsch in der Sie-Form, " +
+      "höchstens 4 Sätze, immer in dieser Reihenfolge: " +
+      "1. 'Guten Tag, vielen Dank für Ihre Nachricht.' " +
+      "2. Ein Satz, der immer mit 'Es tut uns leid, dass' beginnt und das konkrete Problem sachlich benennt. " +
+      "3. Immer dieser Satz: 'Unser Support-Team wird sich schnellstmöglich bei Ihnen melden.' " +
+      "4. Falls sinnvoll, als letzter Satz ein konkreter Tipp passend zum jeweiligen Problem, nach dem Muster: Bitte [Tipp] Sie in der Zwischenzeit [...]. Wenn es keinen sinnvollen Tipp gibt, lass diesen Satz weg. " +
+      "Fordere den Kunden nie auf, sich erneut zu melden. Verwende im Text keine Anführungszeichen. Erfinde keine Fakten wie Fristen oder Preise.",
     generationConfig: {
       responseMimeType: "application/json",
       responseSchema: ergebnisSchema,
+      thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
     },
   });
 
