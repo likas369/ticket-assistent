@@ -1,6 +1,6 @@
 # Ticket-Assistent
 
-KI-gestützter Assistent für Support-Anfragen: Er ordnet eine Anfrage einer Kategorie zu, bewertet die Priorität und schreibt einen kurzen Antwortentwurf.
+KI-gestützte Hilfeseite für Support-Anfragen: Kunden schildern ihr Problem, die KI ordnet die Anfrage einer Kategorie zu, bewertet die Priorität und erstellt eine automatische Eingangsbestätigung mit passendem Tipp.
 
 **Live-Demo:** [ticket-assistent-d0cf3.web.app](https://ticket-assistent-d0cf3.web.app)
 
@@ -8,10 +8,10 @@ KI-gestützter Assistent für Support-Anfragen: Er ordnet eine Anfrage einer Kat
 
 ## Funktionen
 
-- Support-Anfrage eingeben und mit einem Klick analysieren lassen
+- Support-Anfrage eingeben und mit einem Klick absenden
 - **Kategorie** (Login-Problem, Rechnung, Technischer Fehler, Feature-Wunsch, Sonstiges)
 - **Priorität** (niedrig, mittel, hoch), farblich hervorgehoben
-- **Antwortentwurf** auf Deutsch in der Sie-Form
+- **Automatische Eingangsbestätigung** mit Ticketnummer, in der Sie-Form und mit einem Tipp für die Wartezeit. Demo-Info zeigt Kategorie und Priorität, die im echten Betrieb nur das Support-Team sähe.
 - Ladeanzeige, verständliche Fehlermeldungen und ein Button zum Zurücksetzen
 - Automatische Wiederholung bei Überlastung
 
@@ -29,8 +29,8 @@ KI-gestützter Assistent für Support-Anfragen: Er ordnet eine Anfrage einer Kat
 
 ```
 app/
-  app.vue                      Seite mit Eingabe, Ladezustand und Fehlerbehandlung
-  components/ErgebnisKarte.vue Anzeige des Ergebnisses mit farbigen Chips
+  app.vue                      Hilfeseite mit Kopfzeile, Eingabe, Ladezustand, Fehlerbehandlung und Fußzeile
+  components/ErgebnisKarte.vue Eingangsbestätigung mit Ticketnummer und Demo-Info
   plugins/firebase.client.ts   Firebase, App Check und Gemini-Modell
   types/ticket.ts              TypeScript-Typ für das Ergebnis
   assets/main.css              Schriftart
@@ -46,11 +46,14 @@ app/
 - **Strukturierte Ausgabe statt Freitext:** Feste Kategorien und Prioritäten machen das Ergebnis zuverlässig auswertbar.
 - **Testmodus:** Über eine Konstante in `app.vue` lässt sich die Oberfläche mit Beispieldaten testen, ohne das KI-Kontingent zu verbrauchen.
 - **Automatische Wiederholung bei Überlastung:** Beim Fehler 503 (Server überlastet) gibt es automatisch bis zu 2 Wiederholungen, wobei sich die Wartezeit verdoppelt (1 s, 2 s). Das lohnt sich, da die Überlastung meist nach kurzer Zeit vorbei ist. Beim Fehler 429 (Tageslimit erreicht) wird bewusst auf eine Wiederholung verzichtet, da hier kurzes Warten nicht hilft.
+- **Feste Satzstruktur per Systemanweisung:** Die Eingangsbestätigung folgt immer derselben Reihenfolge (Begrüßung, Verständnis, Weiterleitung, Tipp). So wirkt sie einheitlich wie eine echte Support-Mail.
+- **Keine Anführungszeichen im KI-Text:** Anführungszeichen haben die strukturierte JSON-Ausgabe vorzeitig beendet und den Text abgeschnitten. Die Systemanweisung schließt sie deshalb aus.
+- **Minimales Thinking:** Gemini überspringt den internen Denkschritt weitgehend, das verkürzt die Antwortzeit. Für diese einfache Aufgabe reicht das.
 
 ## Grenzen
 
 - Läuft im kostenlosen Kontingent von Gemini. Bei kurzer Überlastung wiederholt die App automatisch. Erst wenn das nicht hilft oder das Tageslimit erreicht ist, erscheint ein Hinweis, es später erneut zu versuchen.
-- Der Antwortentwurf ist ein Vorschlag und sollte vor dem Versand geprüft werden.
+- Demo: Die Ticketnummer ist zufällig, die Anfrage wird nicht wirklich weitergeleitet.
 
 ## Lokal starten
 
