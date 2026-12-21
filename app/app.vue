@@ -124,5 +124,19 @@ function istFehler503(error: unknown): boolean {
         <ErgebnisKarte v-if="ergebnis" class="mt-6" :ergebnis="ergebnis" />
       </v-container>
     </v-main>
+    <v-footer
+      color="background"
+      class="justify-center text-caption text-medium-emphasis py-6"
+    >
+      Demo-Projekt von Lisa Kasmenis ·
+      <a
+        href="https://github.com/likas369/ticket-assistent"
+        target="_blank"
+        rel="noopener"
+        class="text-info ml-1"
+      >
+        Code auf GitHub
+      </a>
+    </v-footer>
   </v-app>
 </template>
