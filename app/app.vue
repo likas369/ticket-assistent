@@ -3,6 +3,7 @@ import type { Ergebnis } from "~/types/ticket";
 
 const { $aiModel } = useNuxtApp();
 const TESTMODUS = false;
+const FIRMA = "Pixelwiese";
 
 const anfrage = ref("");
 const ergebnis = ref<Ergebnis | null>(null);
@@ -73,6 +74,12 @@ function istFehler503(error: unknown): boolean {
 
 <template>
   <v-app>
+    <v-app-bar color="primary" flat>
+      <v-app-bar-title
+        >{{ FIRMA }}
+        <v-chip size="small" variant="outlined" class="ml-2">Demo</v-chip>
+      </v-app-bar-title>
+    </v-app-bar>
     <v-main>
       <v-container class="py-10" style="max-width: 720px">
         <v-card class="pa-4" elevation="4" rounded="lg">
