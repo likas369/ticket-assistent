@@ -24,8 +24,23 @@ async function analysieren() {
       };
       return;
     }
-    const result = await $aiModel.generateContent(anfrage.value);
-    ergebnis.value = JSON.parse(result.response.text()) as Ergebnis;
+    const maxVersuche = 3;
+
+    for (let versuch = 0; versuch < maxVersuche; versuch++) {
+      try {
+        const result = await $aiModel.generateContent(anfrage.value);
+        ergebnis.value = JSON.parse(result.response.text()) as Ergebnis;
+        break;
+      } catch (error) {
+        const istLetzterVersuch = versuch === maxVersuche - 1;
+
+        if (!istFehler503(error) || istLetzterVersuch) {
+          throw error;
+        }
+
+        await warten(1000 * 2 ** versuch);
+      }
+    }
   } catch (e) {
     const text = e instanceof Error ? e.message : String(e);
     if (text.includes("[429")) {
@@ -49,6 +64,10 @@ function leeren() {
 }
 function warten(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+function istFehler503(error: unknown): boolean {
+  const text = error instanceof Error ? error.message : String(error);
+  return text.includes("[503");
 }
 </script>
 
