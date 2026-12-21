@@ -3,7 +3,6 @@ import type { Ergebnis } from "~/types/ticket";
 
 const { $aiModel } = useNuxtApp();
 const TESTMODUS = false;
-//const TESTMODUS = true;
 
 const anfrage = ref("");
 const ergebnis = ref<Ergebnis | null>(null);
@@ -16,8 +15,7 @@ async function analysieren() {
   ergebnis.value = null;
   try {
     if (TESTMODUS) {
-      //throw new Error("[503 ] Test");
-      await new Promise<void>((resolve) => setTimeout(resolve, 1000));
+      await warten(1000);
       ergebnis.value = {
         kategorie: "Login-Problem",
         prioritaet: "hoch",
@@ -48,6 +46,9 @@ function leeren() {
   anfrage.value = "";
   ergebnis.value = null;
   fehler.value = "";
+}
+function warten(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 </script>
 
