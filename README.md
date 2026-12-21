@@ -13,6 +13,7 @@ KI-gestützter Assistent für Support-Anfragen: Er ordnet eine Anfrage einer Kat
 - **Priorität** (niedrig, mittel, hoch), farblich hervorgehoben
 - **Antwortentwurf** auf Deutsch in der Sie-Form
 - Ladeanzeige, verständliche Fehlermeldungen und ein Button zum Zurücksetzen
+- Automatische Wiederholung bei Überlastung
 
 ## Technik
 
@@ -44,10 +45,11 @@ app/
 - **Gemini Flash-Lite:** Im kostenlosen Kontingent deutlich mehr Anfragen pro Tag als die größeren Modelle und für diese Aufgabe völlig ausreichend.
 - **Strukturierte Ausgabe statt Freitext:** Feste Kategorien und Prioritäten machen das Ergebnis zuverlässig auswertbar.
 - **Testmodus:** Über eine Konstante in `app.vue` lässt sich die Oberfläche mit Beispieldaten testen, ohne das KI-Kontingent zu verbrauchen.
+- **Automatische Wiederholung bei Überlastung:** Beim Fehler 503 (Server überlastet) gibt es automatisch bis zu 2 Wiederholungen, wobei sich die Wartezeit verdoppelt (1 s, 2 s). Das lohnt sich, da die Überlastung meist nach kurzer Zeit vorbei ist. Beim Fehler 429 (Tageslimit erreicht) wird bewusst auf eine Wiederholung verzichtet, da hier kurzes Warten nicht hilft.
 
 ## Grenzen
 
-- Läuft im kostenlosen Kontingent von Gemini. Bei hoher Auslastung oder erreichtem Tageslimit erscheint ein Hinweis, es später erneut zu versuchen.
+- Läuft im kostenlosen Kontingent von Gemini. Bei kurzer Überlastung wiederholt die App automatisch. Erst wenn das nicht hilft oder das Tageslimit erreicht ist, erscheint ein Hinweis, es später erneut zu versuchen.
 - Der Antwortentwurf ist ein Vorschlag und sollte vor dem Versand geprüft werden.
 
 ## Lokal starten
